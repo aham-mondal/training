@@ -24,3 +24,5 @@ print("\nStudent Details:")
 
 for student in students:
     print(f"Name: {student.name}, Age:{student.age}, Marks: {student.marks}")
+
+# What if you don't know the number of inputs? Refer to file student2.py
