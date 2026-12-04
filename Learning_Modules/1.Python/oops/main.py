@@ -4,7 +4,7 @@ car1 = Car("Mustang", 2020, "Black", False)
 car2=Car("Corvette", 2025, "Blue", True)
 car3=Car("Charger", 2022, "Yelllow", True)
 
-# print(car3.model) # . is the attribute access operator
+# print(car3.model) # (.) is the attribute access operator
 # print(car3.year)
 # print(car3.color)
 # print(car3.for_sale)
