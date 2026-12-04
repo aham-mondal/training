@@ -11,3 +11,6 @@ class Car:
 
     def stop(self):
         print(f"You Stop The {self.color} {self.model}")
+
+    def describe(self):
+        print(f"{self.year} {self.color} {self.model}")
