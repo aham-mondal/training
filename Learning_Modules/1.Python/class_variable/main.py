@@ -4,6 +4,8 @@ class Student:
     num_students=0 # another class variable to keep track of the student count
 
     def __init__(self, name, age):
+        # When you create several objects from the same class, Python needs a way to know which object's data you're working with.
+        # self is that link.
         self.name=name
         self.age=age
         Student.num_students+=1 # class variables inside the constructor must always be accessed with the name of the class (Student in this case) 
