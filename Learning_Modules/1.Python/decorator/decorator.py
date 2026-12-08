@@ -8,13 +8,13 @@
 # Decorator function
 def add_sprinkles(func):
     def wrapper():
-        print("*You add sprinkles*")
+        print("*You added sprinkles*")
         func()
     return wrapper
 
 def add_fudge(func):
     def wrapper():
-        print("*You add fudge*")
+        print("*You added fudge*")
         func()
     return wrapper
 
@@ -22,7 +22,7 @@ def add_fudge(func):
 @add_sprinkles
 @add_fudge
 def get_ice_cream():
-    print("Here is ypur ice cream")
+    print("Here is your ice cream")
 
 get_ice_cream()
 
@@ -30,3 +30,6 @@ get_ice_cream()
 
 # We have a nested function of wrapper within our decorator. It is necessary to have it because if we were to remove the wrapper then without even calling the function get_ice_cream(), we will end up calling the function as soon as we apply the decorator befor ethe base method od get_ice_cream().
 # We only want to execute the add_sprinkles code when we call the base function and not when we apply the decorator so it is necessary to keep the nested wrapper function inside the decorator add_sprinkles function.
+
+# Lets say our function expects some input arguments in that case this version will not work.
+# Refer to the next file. "decorators2.py"
