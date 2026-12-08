@@ -15,10 +15,26 @@ class Rectangle:
     def height(self):
         return f"{self._height:0.2f} cm"
 
+    @width.setter
+    def width(self, new_width):
+        if new_width > 0:
+            self._width=new_width
+        else:
+            print("Width must be greater than zero.")
+
+    @height.setter
+    def height(self, new_heigth):
+        if new_heigth > 0:
+            self._height=new_heigth
+        else:
+            print("Height must be greater than zero.")
+
 rect = Rectangle(3, 4)
 
 # print(rect.width)   # 3
 # print(rect.height)  # 4
+
+# GETTERS
 
 # Let's say we want to display two decimal place after the width and the height and cm tag too after the numerical value.
 # One way to do that is to use f-strings. Let's see how we do that using the @property
@@ -32,3 +48,20 @@ rect = Rectangle(3, 4)
 # So when we access the width and height we get the desired output.
 print(rect.width)   # 3.00 cm
 print(rect.height)  # 4.00 cm
+
+# SETTERS
+
+# Let's say now you want to set the values to those private variables, we can do that using setter methods with decorator @width.setter (refer to the code written above in the class Rectangle)
+rect.width = 0      # Width must be greater than zero.
+rect.height = -1    # Height must be greater than zero.
+rect.width=10
+rect.height=7
+
+print(rect.width)   # 10.00 cm
+print(rect.height)  # 7.00 cm
+
+# DELETER
+
+# Let's say now you want to delete the values to those private variables, we can do that using setter methods with decorator @width.deleter (refer to the code written above in the class Rectangle)
+del rect.width
+del rect.height
