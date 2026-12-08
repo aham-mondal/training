@@ -29,6 +29,16 @@ class Rectangle:
         else:
             print("Height must be greater than zero.")
 
+    @width.deleter
+    def width(self):
+        del self._width
+        print("Width has been deleted successfully.")
+
+    @height.deleter
+    def height(self):
+        del self._height
+        print("Height has been deleted successfully.")
+
 rect = Rectangle(3, 4)
 
 # print(rect.width)   # 3
@@ -63,5 +73,5 @@ print(rect.height)  # 7.00 cm
 # DELETER
 
 # Let's say now you want to delete the values to those private variables, we can do that using setter methods with decorator @width.deleter (refer to the code written above in the class Rectangle)
-del rect.width
-del rect.height
+del rect.width      # Width has been deleted successfully.
+del rect.height     # Height has been deleted successfully.
