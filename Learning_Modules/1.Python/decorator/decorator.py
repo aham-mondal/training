@@ -5,3 +5,7 @@
 #             @add_sprinkles
 #             @get_ice_cream("vanilla")
 
+def get_ice_cream():
+    print("Here is ypur ice cream")
+
+get_ice_cream()
