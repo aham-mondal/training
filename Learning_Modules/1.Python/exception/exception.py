@@ -26,10 +26,12 @@ finally:
 # Check the above mentioned improved code to see how we are handling invlaid or wrong inputs from the user.
 
 # What we can also do is catch all exceptions at once.
-# NOTE: This is considered as a bad practice as it will catch all exceptions and so it is too broad clause.
+# NOTE: This is considered as a bad practice as it will catch all exceptions and so it is too broad clause. And it is good practice to tell the user what exactly gone wrong so the user has more information about what to rectify. We will only catch all exception as the last resort.
 
 try:
     number=int(input("Enter a number: "))
     print(f"1 / {number} = {1 / number}")
 except Exception:
     print("Some Error Occured.")
+finally:
+    print("Running the finally block.")
