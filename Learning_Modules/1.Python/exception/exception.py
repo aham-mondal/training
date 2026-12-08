@@ -31,7 +31,13 @@ finally:
 try:
     number=int(input("Enter a number: "))
     print(f"1 / {number} = {1 / number}")
+except ZeroDivisionError:
+    print("The input should be greater than zero.")
+except ValueError:
+    print("The input should be only an INTEGER.")
 except Exception:
     print("Some Error Occured.")
 finally:
-    print("Running the finally block.")
+    print("Running the finally block for cleanup.")
+
+# This is the best practice
