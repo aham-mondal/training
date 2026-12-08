@@ -24,3 +24,12 @@ finally:
     print("Running the finally block.")
 
 # Check the above mentioned improved code to see how we are handling invlaid or wrong inputs from the user.
+
+# What we can also do is catch all exceptions at once.
+# NOTE: This is considered as a bad practice as it will catch all exceptions and so it is too broad clause.
+
+try:
+    number=int(input("Enter a number: "))
+    print(f"1 / {number} = {1 / number}")
+except Exception:
+    print("Some Error Occured.")
