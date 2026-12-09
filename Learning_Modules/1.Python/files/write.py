@@ -1,4 +1,5 @@
 # Python writing files (.txt, .json, .csv)
+import json 
 
 txt_data = "I Like Pizza"
 
@@ -21,3 +22,20 @@ with open (file_path, "a") as file: # file is the name of the File object.
     for employee in employees:
         file.write("\n" + employee)
     print(f"txt file '{file_path}' was created.")
+
+
+# JSON OUTPUT
+
+json_employees = {
+    "name": "spongebob",
+    "age": 30,
+    "job": "cook"
+}
+file_path_json = "files/output.json"
+
+try:
+    with open(file_path_json, "w") as file:
+        json.dump(json_employees, file, indent=4)
+        print(f"json file '{file_path}' was created.")
+except:
+    print("That file already exists.")
