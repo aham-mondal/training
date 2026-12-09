@@ -10,7 +10,7 @@ import threading
 import time
 
 def walk_dog():
-    time.sleep(5)
+    time.sleep(3)
     print("You finished walking the dog")
 
 def take_out_trash():
@@ -18,7 +18,7 @@ def take_out_trash():
     print("You took out the trash")
 
 def get_mail():
-    time.sleep(4)
+    time.sleep(1)
     print("You got the mail")
 
 # Just to simulate the fuctions taking inderterminate amount of time we will import the time module and use the time.sleep() built in function to make the method take a desired amount of time.
@@ -62,9 +62,11 @@ print("All Chores are done.")
 
 # thread1 = threading.Thread(target=walk_dog, args=("Scooby",))
 
+
 # MAIN THREAD = It is the thread from where the execution of the program starts.
 # Method/Statement to check the name of the current thread name: 
 #               print(threading.current_thread().name)
+
 
 # DAEMON THREAD = While a regular thread blocks the main program to exit if they are not dead. A daemon thread runs without blocking the main program from exiting. And when main program exits, associated daemon threads are killed too.
 
@@ -72,7 +74,7 @@ print("All Chores are done.")
 def thread_1():
     for i in range(5):
         print("This is non-daemon thread")
-        time.sleep(3)
+        time.sleep(2)
 
 # Creating a thread T
 if __name__ == "__main__":
@@ -81,6 +83,37 @@ if __name__ == "__main__":
     # Starting of thread T
     T.start()
 
-    # Main thread stop execution till 3 secs.
-    time.sleep(3)
+    # Main thread stop execution till 5 secs.
+    time.sleep(5)
     print("Main thread end.")
+
+# This is non-daemon thread
+# This is non-daemon thread
+# This is non-daemon thread
+# Main thread end.
+# This is non-daemon thread
+# This is non-daemon thread
+print() # Line gap.
+# From the output we can see that the T thread continues even after the main thread has been completely executed and waits for the T thread to complete the execution before terminating the entire process.
+
+# Let's try this using the daemon method
+# Creating a thread function
+def thread_1():
+    for i in range(5):
+        print("This is Daemon thread")
+        time.sleep(2)
+
+# Creating a thread T
+if __name__ == "__main__":
+    T = threading.Thread(target=thread_1)
+
+    # Starting of thread T and setting daemon thread as true
+    T.daemon = True
+    T.start()
+
+    # Main thread stop execution till 5 secs.
+    time.sleep(5)
+    print("Main thread end.")
+
+
+# RACE CONDITION = It can occur
