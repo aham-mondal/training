@@ -41,4 +41,5 @@ finally:
     print("Running the finally block for cleanup.")
 
 # This is the best practice
-# There are many types of Exceptions refer to the official PYTHON DOCUMENTATION.
+
+# There are many different types of Exceptions refer to the official PYTHON DOCUMENTATION for an extensive list.
