@@ -1,5 +1,6 @@
 # Python writing files (.txt, .json, .csv)
-import json 
+import json
+import csv
 
 txt_data = "I Like Pizza"
 
@@ -37,5 +38,24 @@ try:
     with open(file_path_json, "w") as file:
         json.dump(json_employees, file, indent=4)
         print(f"json file '{file_path}' was created.")
+except:
+    print("That file already exists.")
+
+
+# CSV OUTPUT
+
+csv_employees = [["Name", "Age", "Job"],
+                 ["Spongebob", 30, "cook"],
+                 ["Patrick", 50, "manager"],
+                 ["Sandy", 27, "scientist"]]
+
+file_path_csv = "files/output.csv"
+
+try:
+    with open(file_path_csv, "w", newline="") as file:
+        writer = csv.writer(file)
+        for i in csv_employees:
+            writer.writerow(i)
+        print(f"csv file '{file_path_csv}' was created.")
 except:
     print("That file already exists.")
