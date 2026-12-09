@@ -8,7 +8,7 @@ import threading
 import time
 
 def walk_dog():
-    time.sleep(8)
+    time.sleep(5)
     print("You finished walking the dog")
 
 def take_out_trash():
@@ -38,10 +38,24 @@ thread2.start()
 
 thread3 = threading.Thread(target=get_mail)
 thread3.start()
+# You took out the trash
+# You got the mail
+# You finished walking the dog
+
+# print("All Chores are done.")
 
 # Using these we are executing these functions concurrently, we are basically multitasking
 # NOTE: The walk_dog() method finishes first follwed by take_out_trash() then get_mail()
 
-# You took out the trash
-# You got the mail
-# You finished walking the dog
+# NOTE: Check the order in which the tasks have been completed while using threads. This is because while using multithreading the processes became independent of each other so the process with the lowest time completes first followed by the others.
+
+# In the current scenario the "All chores are done." will be displayed first as the methods are running on a separate thread, so the print statement on the main thread will be executed first. To solve this follow the below steps.
+
+thread1.join()
+thread2.join()
+thread3.join()
+print("All Chores are done.")
+
+# When the functions we pass to the thread has parameters then we have to write the following code and the parameters are sent to the thread in form of a tuple in case of single argument we use just a comma(,)
+
+# thread1 = threading.Thread(target=walk_dog, args=("Scooby",))
