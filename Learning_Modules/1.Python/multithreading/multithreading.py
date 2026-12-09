@@ -121,4 +121,8 @@ if __name__ == "__main__":
 # Thread Synchronization (Methods): lock, rlock, event, semaphore, condition, barrier
 # Lock = The idea is that when a thread wants access to a specific resource, it acquires a lock for that resource. Once a thread locks a particular resource, no other thread can access it until the lock is released.
 # It has 2 methods: acquire() = change state to lock and block execution till release() method is called. 
-#                   release() = set state to unlock. can be called by any thread. if release() is called in an unlocked state,      a                   RunTimeError is raised.
+#                   release() = set state to unlock. can be called by any thread. if release() is called in an unlocked state, a RunTimeError is raised.
+
+
+# DEADLOCK (Dining Philosophers' Problem) (Research and go through)
+# deadlock happens when all the philosophers are hungry and want to eat so each of them pick up a chopstick on their left, so now each of them has a single chopstick and everyone is waiting for the other philosophers to finish and release the chopstick so they can eat. This is a deadlock situation where every process is waiting for the other process to complete and all of the processess comes to a standstill.
