@@ -2,6 +2,8 @@
 #                  Good for I/O bound tasks like reading files or fetching data from APIs
 #                  threading.Thread(target=my_function)
 
+# Multithreading allows us to break down a process into multiple sub-tasks and run these tasks simultaneously. This improves application speed and performance.
+
 # Let's say we have some chores to take care of, lets make separate methods to handle those
 
 import threading
@@ -49,7 +51,7 @@ thread3.start()
 
 # NOTE: Check the order in which the tasks have been completed while using threads. This is because while using multithreading the processes became independent of each other so the process with the lowest time completes first followed by the others.
 
-# In the current scenario the "All chores are done." will be displayed first as the methods are running on a separate thread, so the print statement on the main thread will be executed first. To solve this follow the below steps.
+# In the current scenario the "All chores are done." will be displayed first as the methods are running on a separate thread, so the print statement on the main thread will be executed first. To solve this follow the below steps using .join(). What .join() basically does that it pauses the main process until and unless the activity in the particular thread is completed.
 
 thread1.join()
 thread2.join()
@@ -59,3 +61,26 @@ print("All Chores are done.")
 # When the functions we pass to the thread has parameters then we have to write the following code and the parameters are sent to the thread in form of a tuple in case of single argument we use just a comma(,)
 
 # thread1 = threading.Thread(target=walk_dog, args=("Scooby",))
+
+# MAIN THREAD = It is the thread from where the execution of the program starts.
+# Method/Statement to check the name of the current thread name: 
+#               print(threading.current_thread().name)
+
+# DAEMON THREAD = While a regular thread blocks the main program to exit if they are not dead. A daemon thread runs without blocking the main program from exiting. And when main program exits, associated daemon threads are killed too.
+
+# Creating a thread function
+def thread_1():
+    for i in range(5):
+        print("This is non-daemon thread")
+        time.sleep(3)
+
+# Creating a thread T
+if __name__ == "__main__":
+    T = threading.Thread(target=thread_1)
+
+    # Starting of thread T
+    T.start()
+
+    # Main thread stop execution till 3 secs.
+    time.sleep(3)
+    print("Main thread end.")
