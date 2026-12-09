@@ -116,4 +116,9 @@ if __name__ == "__main__":
     print("Main thread end.")
 
 
-# RACE CONDITION = It can occur
+# RACE CONDITION = It can occur when two or more threads access a same piece of data or resource.
+
+# Thread Synchronization (Methods): lock, rlock, event, semaphore, condition, barrier
+# Lock = The idea is that when a thread wants access to a specific resource, it acquires a lock for that resource. Once a thread locks a particular resource, no other thread can access it until the lock is released.
+# It has 2 methods: acquire() = change state to lock and block execution till release() method is called. 
+#                   release() = set state to unlock. can be called by any thread. if release() is called in an unlocked state,      a                   RunTimeError is raised.
