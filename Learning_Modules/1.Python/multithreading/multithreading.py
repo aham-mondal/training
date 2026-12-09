@@ -130,3 +130,12 @@ if __name__ == "__main__":
 
 # DEADLOCK (Dining Philosophers' Problem) (Research and go through)
 # deadlock happens when all the philosophers are hungry and want to eat so each of them pick up a chopstick on their left, so now each of them has a single chopstick and everyone is waiting for the other philosophers to finish and release the chopstick so they can eat. This is a deadlock situation where every process is waiting for the other process to complete and all of the processess comes to a standstill.
+
+
+# Some important methods to keep in mind...
+# threading.active_count()
+# .is_alive()
+# .native_id()
+# .run()
+# . getName()
+# threading.enumerate() [details of all the active threads]
