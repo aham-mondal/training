@@ -160,7 +160,7 @@ print_some_times()
 
 # SYNCHRONIZED QUEUE
 
-# Let's say we are working on multiple producer consumer problem. We have a queue where there are lots of producers who are actually doing some processing and putting the data into that queue and there's a set of other processes which are like consumers that need to get that data. Let's say get that process data okay and do the processing again. Let's say that stage one and stage two again. Okay, then we can use the synchronized queue. 
+# Let's say we are working on multiple producer consumer problem. We have a queue where there are lots of producers who are actually doing some processing and putting the data into that queue and there's a set of other processes which are like consumers that need to get that data. Let's say get that processed data and do the processing again. Let's consider thats stage one and stage two. Okay, then here we can use the synchronized queue. 
 
 import threading, queue
 
