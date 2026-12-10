@@ -94,6 +94,7 @@ if __name__ == "__main__":
 
 
 # SHARING STATE BETWEEN PROCESSES
+
 # We have Value and Array classes there which we can make use of. Lets say we are appending anything to thsi Array which can be used as it is from the other processes as well. So this behaves like an global Array
 
 from multiprocessing import Process, Value, Array
@@ -155,3 +156,8 @@ print_some_times()
 # s.cancel(event): removes a scheduled event. enter() returns the event object, so save it if you may need to cancel it.
 # s.run(blocking=False): runs only the events that are already due and returns immediately, which is handy inside your own loop.
 # s.empty(): checks whether any events are left in the queue.
+
+
+# SYNCHRONIZED QUEUE
+
+# Let's say we are working on multiple producer consumer problem. We have a queue where there are lots of producers who are actually doing some processing and putting the data into that queue and there's a set of other processes which are like consumers that need to get that data. Let's say get that process data okay and do the processing again. Let's say that stage one and stage two again. Okay, then we can use the synchronized queue. 
