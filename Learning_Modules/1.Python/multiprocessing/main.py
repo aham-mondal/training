@@ -152,7 +152,7 @@ def print_some_times():
 
 print_some_times()
 
-# Useful extras
+# Useful Extras -->
 # s.cancel(event): removes a scheduled event. enter() returns the event object, so save it if you may need to cancel it.
 # s.run(blocking=False): runs only the events that are already due and returns immediately, which is handy inside your own loop.
 # s.empty(): checks whether any events are left in the queue.
@@ -161,3 +161,47 @@ print_some_times()
 # SYNCHRONIZED QUEUE
 
 # Let's say we are working on multiple producer consumer problem. We have a queue where there are lots of producers who are actually doing some processing and putting the data into that queue and there's a set of other processes which are like consumers that need to get that data. Let's say get that process data okay and do the processing again. Let's say that stage one and stage two again. Okay, then we can use the synchronized queue. 
+
+import threading, queue
+
+# queue.Queue is a thread-safe (synchronized) FIFO queue.
+# Locking is handled internally, so multiple producers and consumers
+# can use it without extra locks.
+q = queue.Queue()
+
+def worker():                       # consumer
+    while True:
+        item = q.get()              # takes an item; blocks (waits) if the queue is empty
+        print(f"Working on {item}")
+        print(f"Finished {item}")
+        q.task_done()               # tells the queue this item is fully processed
+
+# daemon=True: the worker loops forever, so it must be a daemon thread,
+# otherwise the program would never exit.
+threading.Thread(target=worker, daemon=True).start()
+
+# Producer side: put items into the queue
+for item in range(5):
+    q.put(item)                     # adds an item (waits if the queue is full)
+
+# join() blocks until every item that was put has been marked with task_done()
+q.join()
+print("All work completed.")
+
+# Key Concepts:
+# 1.    Producer-consumer pattern: producers create data and put it in a queue, and consumers take it out and process it. The queue sits between them, so they don't need to know about each other or run at the same speed.
+# 2.    Synchronized (thread-safe): queue.Queue handles locking internally, so there are no race conditions when many threads call put() and get().
+# 3.    FIFO: first in, first out. Items come out in the order they went in.
+# 4.    Blocking behavior:
+#       i.  get() waits if the queue is empty.
+#       ii. put() waits if the queue is full (only when maxsize is set).
+# 5.    task_done() and join(): the queue keeps a count of unfinished tasks. put() increases it, task_done() decreases it, and join() waits until it reaches zero. Without task_done(), join() would wait forever.
+# 6.    Daemon worker: an infinite-loop worker is usually a daemon, so it dies automatically when the main program ends.
+# 7.    Multi-stage pipelines: the output of one stage's worker can be put() into a second queue that stage two's workers read from.
+
+# Useful Extras -->
+# queue.Queue(maxsize=n): limits the queue size, so fast producers can't flood memory.
+# get(timeout=2) / get_nowait(): avoid waiting forever (raises queue.Empty).
+# queue.LifoQueue: last in, first out (stack behavior).
+# queue.PriorityQueue: lowest value comes out first.
+# Threads vs processes: queue.Queue is for threads. For separate processes, use multiprocessing.Queue instead.
