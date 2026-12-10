@@ -1,0 +1,157 @@
+# Multiprocessing = is when we spawn multiple processess, so each process can have its own resources and memory unlike multithreading in which each share the same resources. 
+
+# Multithreading for I/O bound tasks
+# Multiprocessing for CPU bound tasks
+
+from multiprocessing import Process
+import time
+
+def f(name):
+    print("Hello ", name)
+    time.sleep(1)
+    print("After sleep ", name)
+
+if __name__ == "__main__":
+    process_list = []
+    for name in ('John', 'Harry', 'Bob'):
+        p = Process(target=f, args=(name,))
+        p.start()
+        process_list.append(p)
+
+    for p in process_list:
+        p.join()
+    print("Done")
+
+
+# COMMUNICATION BETWEEN PROCESSES
+
+# Multiprocessing supports following two types of communication methods/channels between processes:
+# -- pipes      -- Queues
+
+# Pipes
+# As the name suggests pipes behave like an actual pipe, like with 2 openings front and rear. We can put anything from one end and get the dat from the other end.
+
+from multiprocessing import Process, Pipe
+def myfunction(conn):
+    conn.send(['Hi! I am Python!!'])
+    conn.close()
+
+if __name__ == "__main__":
+    parent_conn, child_conn = Pipe() # Returns two conn object
+    p = Process(target=myfunction, args=(child_conn,))
+    p.start()
+    print(parent_conn.recv())
+    p.join()
+
+
+# Queues
+# We have a shared queue between all the processes, so we can use that queue from all those processes
+
+import multiprocessing
+def evenno(numbers, q):
+    for n in numbers:
+        if n % 2 == 0:
+            q.put(n)
+    q.put(None)  # sentinel: signals that there is no more data
+
+if __name__ == "__main__":
+    q = multiprocessing.Queue()
+    p = multiprocessing.Process(target=evenno, args=(range(10), q))
+    p.start()
+
+    while True:
+        item = q.get()
+        if item is None:  # stop when the sentinel arrives
+            break
+        print(item)
+
+    p.join() # join after the queue is drained, prevents a possible deadlock
+
+
+# SYNCHRONIZATION BETWEEN PROCESSES
+
+from multiprocessing import Process, Lock
+
+# Lock: a synchronization tool. Only one process can hold it at a time, so other processes must wait their turn. This prevents processes from interfering with each other when using a shared resource (here, the console).
+
+def f(lock, i):
+    lock.acquire()          # take the lock (waits if another process has it)
+    try:
+        print('hello world', i)   # critical section: only one process runs this at a time
+    finally:
+        lock.release()      # always release, even if an error occurs, to avoid deadlock
+
+
+# Process: creates a separate process with its own memory and interpreter.
+# The __name__ guard is required so child processes don't re-run this block and spawn more processes.
+if __name__ == "__main__":
+    lock = Lock()           # one lock, shared by all child processes
+
+    for num in range(10):
+        # target = function to run, args = arguments passed to it
+        # start() launches the process
+        Process(target=f, args=(lock, num)).start()
+
+
+# SHARING STATE BETWEEN PROCESSES
+# We have Value and Array classes there which we can make use of. Lets say we are appending anything to thsi Array which can be used as it is from the other processes as well. So this behaves like an global Array
+
+from multiprocessing import Process, Value, Array
+
+# Processes have separate memory, so a normal variable changed in a child is NOT visible in the parent. Value and Array solve this by storing data in shared memory that all processes can read and write.
+
+def f(n, a):
+    n.value = 3.1415927          # change the shared number through .value
+    for i in range(len(a)):
+        a[i] = -a[i]             # modify the shared array in place
+
+if __name__ == "__main__":
+    # Value(typecode, initial_value): a single shared value
+    # 'd' = double (float)
+    num = Value('d', 0.0)
+
+    # Array(typecode, initial_values): a shared fixed-size array
+    # 'i' = signed integer
+    arr = Array('i', range(10))
+
+    p = Process(target=f, args=(num, arr))
+    p.start()
+    p.join()                     # wait so the child's changes are complete
+
+    print(num.value)             # 3.1415927 (changed by the child)
+    print(arr[:])                # [0, -1, -2, ..., -9] (changed by the child)
+
+
+# EVENT SCHEDULER
+
+import sched, time
+
+# sched.scheduler(timefunc, delayfunc)
+# timefunc  -> returns the current time (time.time)
+# delayfunc -> how to wait until the next event is due (time.sleep)
+s = sched.scheduler(time.time, time.sleep)
+
+def print_time(a='default'):
+    print("From print_time", time.time(), a)
+
+def print_some_times():
+    print(time.time())    # start time
+
+    # enter(delay, priority, action, argument=(), kwargs={})
+    # Schedules a function to run after a delay (in seconds) from now.
+    # Nothing runs yet; events are only added to the queue.
+    s.enter(10, 1, print_time)                              # uses default argument
+    s.enter(5, 2, print_time, argument=('Positional',))     # args passed as a tuple
+    s.enter(10, 1, print_time, kwargs={'a': 'Keyword'})     # args passed as a dict
+
+    # run() starts processing the queue. It blocks until every event has executed.
+    s.run()
+
+    print(time.time())    # end time, about 10 seconds after the start
+
+print_some_times()
+
+# Useful extras
+# s.cancel(event): removes a scheduled event. enter() returns the event object, so save it if you may need to cancel it.
+# s.run(blocking=False): runs only the events that are already due and returns immediately, which is handy inside your own loop.
+# s.empty(): checks whether any events are left in the queue.
