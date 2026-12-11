@@ -25,10 +25,10 @@ print(sys.getrefcount(a))   # 4
 
 import gc
 
-print(gc.get_threshold())
+print(gc.get_threshold())   # (2000, 10, 10)
 
 print(gc.get_count())   # (68,3,0)
 # Run garbage collector
 gc.collect()
 
-print(gc.get_count())
+print(gc.get_count())   # (0, 0, 0)
