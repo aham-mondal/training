@@ -25,15 +25,22 @@ import asyncio
 import time
 
 async def execute(delay, value):
-    await asyncio.sleep(delay)
+    await asyncio.sleep(delay)    # wait without blocking the event loop
     print(value)
 
 async def main():
     print(f"started at {time.strftime('%X')}")
 
+    # Each await finishes completely before the next line runs,
+    # so these two run sequentially: 1 second + 2 seconds = 3 seconds.
     await execute(1, "Hello")
     await execute(2, "World")
 
     print(f"finished at {time.strftime('%X')}")
 
 asyncio.run(main())
+
+# started at 10:00:00
+# Hello
+# World
+# finished at 10:00:03     <- 3 seconds total
